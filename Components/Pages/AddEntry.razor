@@ -1,0 +1,56 @@
+@page "/add-entry"
+@using JournalApp.Models
+@inject JournalApp.Services.EntryService EntryService
+
+<h3>Write Today’s Reflection</h3>
+
+<p class="text-muted">
+    You can update today’s reflection at any time.
+</p>
+
+<div class="mb-3">
+    <label>Title</label>
+    <input class="form-control" @bind="entry.Title" />
+</div>
+
+<div class="mb-3">
+    <label>Content</label>
+    <textarea class="form-control" rows="5" @bind="entry.Content"></textarea>
+</div>
+
+<div class="mb-3">
+    <label>Primary Mood</label>
+    <input class="form-control" @bind="entry.PrimaryMood" />
+</div>
+
+<div class="mb-3">
+    <label>Secondary Mood (Optional)</label>
+    <input class="form-control" @bind="entry.SecondaryMoodOne" />
+</div>
+
+<div class="mb-3">
+    <label>Secondary Mood (Optional)</label>
+    <input class="form-control" @bind="entry.SecondaryMoodTwo" />
+</div>
+
+<button class="btn btn-primary" @onclick="SaveEntry">
+    Save Reflection
+</button>
+
+@code {
+    private DailyEntry entry = new();
+
+    protected override void OnInitialized()
+    {
+        var existing = EntryService.GetToday();
+        if (existing != null)
+        {
+            entry = existing;
+        }
+    }
+
+    private void SaveEntry()
+    {
+        EntryService.Save(entry);
+    }
+}

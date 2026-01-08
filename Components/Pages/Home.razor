@@ -1,0 +1,49 @@
+﻿@page "/"
+@using JournalApp.Models
+@inject JournalApp.Services.EntryService EntryService
+@inject NavigationManager Navigation
+
+<h3>Today’s Reflection</h3>
+
+@if (EntryService.GetToday() is DailyEntry entry)
+{
+    <div class="card mt-3">
+        <h5>@entry.Title</h5>
+
+        <p><b>Date:</b> @entry.Date.ToString("dd MMM yyyy")</p>
+        <p><b>Primary Mood:</b> @entry.PrimaryMood</p>
+
+        @if (!string.IsNullOrWhiteSpace(entry.SecondaryMoodOne))
+        {
+            <p><b>Secondary Mood:</b> @entry.SecondaryMoodOne</p>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(entry.SecondaryMoodTwo))
+        {
+            <p><b>Secondary Mood:</b> @entry.SecondaryMoodTwo</p>
+        }
+
+        <p><small>Last updated: @entry.UpdatedAt.ToShortTimeString()</small></p>
+
+        <button class="btn btn-warning me-2"
+                @onclick="@(() => Navigation.NavigateTo("/add-entry"))">
+            Edit
+        </button>
+
+        <button class="btn btn-danger"
+                @onclick="DeleteEntry">
+            Delete
+        </button>
+    </div>
+}
+else
+{
+    <p>No reflection added for today.</p>
+}
+
+@code {
+    private void DeleteEntry()
+    {
+        EntryService.Delete();
+    }
+}

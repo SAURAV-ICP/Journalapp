@@ -1,0 +1,11 @@
+﻿<Router AppAssembly="@typeof(App).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData"
+                   DefaultLayout="@typeof(JournalApp.Components.Layout.MainLayout)" />
+    </Found>
+    <NotFound>
+        <LayoutView Layout="@typeof(JournalApp.Components.Layout.MainLayout)">
+            <p class="text-danger">Page not found</p>
+        </LayoutView>
+    </NotFound>
+</Router>
